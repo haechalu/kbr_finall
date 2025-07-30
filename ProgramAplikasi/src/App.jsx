@@ -1,14 +1,16 @@
+// src/App.jsx
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+// Ubah BrowserRouter menjadi HashRouter
+import { HashRouter, Routes, Route, Navigate } from "react-router-dom"; //
 import { AuthProvider } from "@/context/AuthContext";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import UserDashboard from "./pages/UserDashboard.jsx";
 import AdminDashboard from "./pages/AdminDashboard.jsx";
-import NotFound from "./pages/NotFound.jsx";
+import NotFound from "./pages/NotFound.jsx"; //
 
 const queryClient = new QueryClient();
 
@@ -18,10 +20,11 @@ const App = () => (
       <AuthProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        {/* Gunakan HashRouter di sini */}
+        <HashRouter>
           <Routes>
             {/* Redirect root to login */}
-            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/" element={<Navigate to="/login" replace />} /> {/* */}
 
             {/* Auth routes */}
             <Route path="/login" element={<Login />} />
@@ -32,9 +35,9 @@ const App = () => (
             <Route path="/admin" element={<AdminDashboard />} />
 
             {/* Catch-all route */}
-            <Route path="*" element={<NotFound />} />
+            <Route path="*" element={<NotFound />} /> {/* */}
           </Routes>
-        </BrowserRouter>
+        </HashRouter>
       </AuthProvider>
     </TooltipProvider>
   </QueryClientProvider>
