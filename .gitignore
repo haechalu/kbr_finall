@@ -1,0 +1,79 @@
+# =================================================================
+# Berkas Kredensial dan Lingkungan
+# PENTING: Jangan pernah mengirim berkas .env ke repositori!
+# =================================================================
+.env
+.env.*
+*.local
+
+
+# =================================================================
+# Python / Django Backend
+# =================================================================
+# Direktori Virtual Environment
+venv/
+env/
+.venv/
+*/venv/
+*/env/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Database (jika menggunakan SQLite untuk development)
+db.sqlite3
+*.sqlite3
+
+# Berkas media yang di-upload pengguna
+/media/
+
+# Berkas statis yang dikumpulkan oleh Django
+/staticfiles/
+
+
+# =================================================================
+# Frontend / Node.js
+# =================================================================
+# Dependensi
+node_modules/
+
+# Log
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Direktori hasil build
+dist/
+dist-ssr/
+build/
+
+
+# =================================================================
+# Electron Build Output
+# =================================================================
+release/
+out/
+
+
+# =================================================================
+# Editor & Sistem Operasi
+# =================================================================
+# VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
